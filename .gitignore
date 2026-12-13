@@ -1,0 +1,6 @@
+resources
+node_modules
+dist
+dist-sw
+bin
+obj
