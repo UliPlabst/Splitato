@@ -150,6 +150,7 @@ async function encryptExpense(
     lastModifiedBy: partial.lastModifiedBy,
     deletedAt: expense.deletedAt,
     deletedBy: partial.deletedBy,
+    ...(expense.addOnly ? { addOnly: true } : {}),
   };
 }
 

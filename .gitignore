@@ -1,4 +1,5 @@
-resources
+resources/*
+!resources/deploy.ps1
 node_modules
 dist
 dist-sw

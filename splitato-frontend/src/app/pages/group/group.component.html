@@ -84,10 +84,6 @@
           <mat-icon>add</mat-icon>
           Add expense
         </button>
-        <button mat-button (click)="openExpense(null, 'payment')">
-          <mat-icon>payments</mat-icon>
-          Record payment
-        </button>
       </div>
       
       @if(expenses.length == 0) {
@@ -102,7 +98,7 @@
           @let share = myShare(row);
           <div class="row" [class.payment]="row.data?.kind == 'payment'" (click)="openExpense(row)" matRipple>
             <div class="row-icon">
-              <mat-icon>{{row.data?.kind == 'payment' ? 'payments' : 'receipt'}}</mat-icon>
+              <mat-icon>{{row.data?.kind == 'payment' ? 'payments' : (row.data?.repeat || row.data?.repeatOf) ? 'repeat' : 'receipt'}}</mat-icon>
             </div>
             <div class="row-text">
               <div class="row-title">{{rowTitle(row)}}</div>

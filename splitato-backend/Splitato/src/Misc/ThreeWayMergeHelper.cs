@@ -69,7 +69,8 @@ public class ThreeWayMergeHelper<T>(
         Func<TEl, TId> idSelector,
         Func<ThreeWayMergeHelper<TEl>, bool> onUpdate,
         Func<ICollection<TEl>, TEl, bool>? onAdd,
-        Func<ICollection<TEl>, TEl, bool>? onRemove
+        Func<ICollection<TEl>, TEl, bool>? onRemove,
+        Func<TEl, bool>? keepPersistedOnReAdd = null
     ) where TEl: class 
       where TId: notnull
     {
@@ -101,11 +102,20 @@ public class ThreeWayMergeHelper<T>(
                 bool r;
                 if(persistedItems.TryGetValue(id, out var existing))
                 {
-                    // The client adds an item that is already persisted: its earlier save went through but the
-                    // client never got the response, or two saves of the same change overlapped.
-                    // Adding it again would violate the unique key, so update it from the client's version instead.
-                    helper.Set(existing, n, existing);
-                    r = onUpdate(helper);
+                    if(keepPersistedOnReAdd?.Invoke(n) == true)
+                    {
+                        // The client only wants the item to exist (e.g. a copy every device creates with the same key):
+                        // the persisted version may have been changed since, so it is kept as it is.
+                        r = false;
+                    }
+                    else
+                    {
+                        // The client adds an item that is already persisted: its earlier save went through but the
+                        // client never got the response, or two saves of the same change overlapped.
+                        // Adding it again would violate the unique key, so update it from the client's version instead.
+                        helper.Set(existing, n, existing);
+                        r = onUpdate(helper);
+                    }
                     persistedItems.Remove(id);
                 }
                 else

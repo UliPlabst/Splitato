@@ -39,6 +39,11 @@ export interface IExpense {
   lastModifiedBy: string;
   deletedAt: string;
   deletedBy: string;
+  /**
+   * Only sent to the server, never stored: add the expense only if it does not exist yet, otherwise keep the server's version.
+   * Set on generated copies of repeating expenses until the server has them or the user changes them.
+   */
+  addOnly?: boolean;
 }
 
 export interface IApiError

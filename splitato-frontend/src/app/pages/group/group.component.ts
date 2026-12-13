@@ -19,6 +19,7 @@ import { DecryptedExpense, DecryptedExpenseGroup, DecryptedMember, ExpenseData, 
 import { EntryState } from 'src/app/types.api';
 import { DisposableCollection, exportKey, importKey } from 'src/app/utils';
 import { computeBalances, formatAmount, suggestTransfers, Transfer } from 'src/app/utils/splits';
+import { createRepeatSecret, generateDueRepeats, todayStr } from 'src/app/utils/repeat';
 import { createShareUrl, rebaseLocalEdits } from 'src/app/utils/utils.group';
 
 export type GroupComponentQP = {
@@ -177,6 +178,7 @@ export class GroupComponent implements OnInit, OnDestroy, AfterViewInit
         }
         this.setGroup(group);
         await this.ensureMe();
+        this.addDueRepeats();
         this.notify = !(await this.util.push.isGroupMuted(group.key));
         this.util.push.ack(group.key);
         // The group is read from this device, so pull changes made by others in the background
@@ -282,6 +284,50 @@ export class GroupComponent implements OnInit, OnDestroy, AfterViewInit
       })
       .addTo(this.groupDisp);
     this.refresh();
+    this.addDueRepeats();
+  }
+  
+  private _repeatSecret: { groupKey: string, encryptedKey: string, secret: Promise<CryptoKey | null> } = null;
+
+  /** The secret the keys of copies are derived from, see createRepeatSecret. Null if the key of the group is not on this device. */
+  private repeatSecret(g: DecryptedExpenseGroup): Promise<CryptoKey | null>
+  {
+    const cached = this._repeatSecret;
+    if(cached?.groupKey == g.key && cached.encryptedKey == g.encryptedKey)
+      return cached.secret;
+    const secret = this.util.storage.getKey(g.key)
+      .then(master => master ? createRepeatSecret(master, g.encryptedKey) : null)
+      .catch(err => {
+        console.warn("Could not derive the key for repeating expenses", err);
+        return null;
+      });
+    this._repeatSecret = { groupKey: g.key, encryptedKey: g.encryptedKey, secret };
+    return secret;
+  }
+
+  /** Creates the due copies of repeating expenses. Creating them again on another device yields the same keys, so they merge. */
+  private async addDueRepeats()
+  {
+    const g = this.group;
+    if(!g || !this.me)
+      return; // The creator is recorded on the expense, so wait until it is known
+    const secret = await this.repeatSecret(g);
+    if(!secret || this.group !== g)
+      return;
+    const n = await generateDueRepeats(g.expenses, this.me, secret);
+    if(n > 0 && this.group === g)
+    {
+      this.refresh();
+      this._changed.next();
+    }
+  }
+
+  /** A change by the user: from now on this device's version of the expense counts, even if it is a generated copy. */
+  private touch(expense: DecryptedExpense)
+  {
+    delete expense.addOnly;
+    expense.lastModified = new Date().toISOString();
+    expense.lastModifiedBy = this.me;
   }
   
   /** Recomputes everything that is derived from the group. */
@@ -542,10 +588,23 @@ export class GroupComponent implements OnInit, OnDestroy, AfterViewInit
   private updateExpense(expense: DecryptedExpense, details: ExpenseData)
   {
     expense = this.currentExpense(expense);
+    const prev = expense.details;
+    if(details.repeat)
+    {
+      if(prev?.repeat == details.repeat)
+      {
+        if(prev.repeatAfter)
+          details.repeatAfter = prev.repeatAfter;
+      }
+      else if(prev?.repeat || this.group.expenses.some(e => e.details?.repeatOf == expense.key))
+      {
+        // The interval changed or the repetition was switched on again: continue from today instead of filling in the past
+        details.repeatAfter = todayStr();
+      }
+    }
     expense.details = details;
     expense.dataJson = JSON.stringify(details);
-    expense.lastModified = new Date().toISOString();
-    expense.lastModifiedBy = this.me;
+    this.touch(expense);
     this.refresh();
     this._changed.next();
   }
@@ -554,7 +613,8 @@ export class GroupComponent implements OnInit, OnDestroy, AfterViewInit
   {
     const e = this.currentExpense(row.expense);
     const known = this.oldState.expenses.some(o => o.key == e.key);
-    if(!known)
+    // A copy of a repeating expense is kept as deleted even if it was never saved: without it, the copy would be created again
+    if(!known && !e.details?.repeatOf)
     {
       // Never saved, so there is nothing to delete on the server
       this.group.expenses = this.group.expenses.filter(x => x !== e);
@@ -562,10 +622,9 @@ export class GroupComponent implements OnInit, OnDestroy, AfterViewInit
     else
     {
       e.state = EntryState.Deleted;
-      e.deletedAt = new Date().toISOString();
       e.deletedBy = this.me;
-      e.lastModified = e.deletedAt;
-      e.lastModifiedBy = e.deletedBy;
+      this.touch(e);
+      e.deletedAt = e.lastModified;
     }
     this.refresh();
     this._changed.next();
@@ -577,8 +636,7 @@ export class GroupComponent implements OnInit, OnDestroy, AfterViewInit
     e.state = EntryState.Active;
     e.deletedAt = null;
     e.deletedBy = null;
-    e.lastModified = new Date().toISOString();
-    e.lastModifiedBy = this.me;
+    this.touch(e);
     this.refresh();
     this._changed.next();
   }

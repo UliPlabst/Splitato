@@ -51,6 +51,20 @@
         </select>
       </mat-form-field>
       
+      @if(!isCopy) {
+        <mat-form-field>
+          <mat-label>Repeat</mat-label>
+          <select matNativeControl [formControl]="repeat">
+            @for(o of repeatOptions; track o.value) {
+              <option [value]="o.value">{{o.label}}</option>
+            }
+          </select>
+          @if(repeat.value) {
+            <mat-hint>New copies are added automatically when they are due, as soon as someone opens the group.</mat-hint>
+          }
+        </mat-form-field>
+      }
+      
       <div class="split-header">
         <span>Split</span>
         <button mat-button type="button" class="size-s-text" (click)="toggleAll()">Toggle all</button>

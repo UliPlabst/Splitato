@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Splitato.Misc;
@@ -127,11 +128,13 @@ public class ExpenseGroup
                 if(e.State == EntryState.Deleted)
                     e.DeletedAt ??= context.InvocationTime;
                 e.Group = null;
+                e.AddOnly = false;
                 l.Add(e);
                 return true;
             },
             // Expenses missing from the client's list were added by others
-            onRemove: static (l, e) => false
+            onRemove: static (l, e) => false,
+            keepPersistedOnReAdd: static e => e.AddOnly
         );
 
         if(groupChanged)
@@ -201,6 +204,14 @@ public class Expense
     public DateTime? DeletedAt { get; set; }
     /// <summary>Encrypted.</summary>
     public string DeletedBy { get; set; }
+
+    /// <summary>
+    /// Only sent by clients, never stored: the expense is to be added only if it does not exist yet.
+    /// Set on copies of repeating expenses, which every device creates with the same key. If another device
+    /// created it first, its version (and any change made to it since) is kept instead of being overwritten.
+    /// </summary>
+    [NotMapped, JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool AddOnly { get; set; }
 
     public long GroupId { get; set; }
     [JsonIgnore]

@@ -3,10 +3,11 @@ import { FormControl } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MaterialModule } from 'src/app/material.module';
 import { IDialog } from 'src/app/services/dialog.service';
-import { ExpenseData, SplitType } from 'src/app/types';
+import { ExpenseData, RepeatInterval, SplitType } from 'src/app/types';
 import { DisposableCollection } from 'src/app/utils';
 import { allocate, amountToInput, computeSplit, formatAmount, parseAmount } from 'src/app/utils/splits';
 import { LOCALE } from 'src/app/constants';
+import { REPEAT_OPTIONS } from 'src/app/utils/repeat';
 
 export interface IExpenseDialogData
 {
@@ -62,6 +63,10 @@ export class ExpenseDialogComponent implements IDialog<IExpenseDialogData, Expen
   paidBy = new FormControl<string>(null);
   /** Payments only: who receives the money. */
   paidTo = new FormControl<string>(null);
+  repeat = new FormControl<RepeatInterval | "">("");
+  repeatOptions = REPEAT_OPTIONS;
+  /** A generated copy: the repetition is controlled by the original expense. */
+  isCopy = !!this.data.expense?.repeatOf;
   splitType: SplitType = "equal";
   rows: Row[] = [];
   
@@ -94,6 +99,7 @@ export class ExpenseDialogComponent implements IDialog<IExpenseDialogData, Expen
       this.description.setValue(e.description);
       this.amount.setValue(amountToInput(e.amount));
       this.date.setValue(e.date);
+      this.repeat.setValue(e.repeat ?? "");
       this.splitType = e.splitType;
       for(const row of this.rows)
       {
@@ -279,6 +285,10 @@ export class ExpenseDialogComponent implements IDialog<IExpenseDialogData, Expen
         split: this.buildSplit(),
         owed: this.owed,
       };
+      if(this.repeat.value && !this.isCopy)
+        data.repeat = this.repeat.value;
+      if(this.data.expense?.repeatOf)
+        data.repeatOf = this.data.expense.repeatOf;
     }
     this.dialogRef.close({ action: "save", data });
   }
