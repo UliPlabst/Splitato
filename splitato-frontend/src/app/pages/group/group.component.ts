@@ -546,6 +546,14 @@ export class GroupComponent implements OnInit, OnDestroy, AfterViewInit
       return;
     if(res.action == "delete")
     {
+      const conf = await this.util.dialog.confirm(
+        "Delete expense",
+        ["Are you sure you want to delete this expense? You can restore it later from the deleted expenses list."],
+        "Delete",
+        "Cancel"
+      );
+      if(!conf)
+        return;
       this.deleteExpense(row);
       return;
     }
