@@ -1,0 +1,165 @@
+@use "src/styles/variables" as *
+
+$card-border: $divider-color
+
+$content-width: 720px
+$gutter: max(#{$margin-5}, calc((100% - #{$content-width}) / 2))
+
+:host
+  display: block
+  width: 100%
+  box-sizing: border-box
+
+.page
+  display: flex
+  flex-direction: column
+
+.hero
+  display: flex
+  flex-direction: column
+  align-items: center
+  text-align: center
+  padding: $margin-7 $gutter
+  .hero-logo
+    width: 84px
+    height: 84px
+    margin-bottom: $margin-4
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .35))
+  h1
+    margin: 0 0 $margin-2
+    color: $primary-color
+  .tagline
+    margin: 0 0 $margin-5
+    text-align: center
+    opacity: .85
+  .about
+    margin: $margin-5 0 0
+    text-align: center
+    font-size: .9em
+    opacity: .75
+
+.badges
+  display: flex
+  flex-wrap: wrap
+  justify-content: center
+  gap: $margin-3
+
+.badge
+  display: inline-flex
+  align-items: center
+  column-gap: $margin-2
+  padding: $margin-2 $margin-5 $margin-2 $margin-4
+  border-radius: 999px
+  background-color: rgba(255, 255, 255, .08)
+  font-size: .85em
+  mat-icon
+    width: 18px
+    height: 18px
+    font-size: 18px
+    line-height: 18px
+    color: $primary-color
+
+.card
+  padding: $margin-7 $gutter
+  border-top: 1px solid $card-border
+
+.card-title
+  display: flex
+  align-items: center
+  column-gap: $margin-4
+  margin: 0 0 $margin-5
+  font-size: 1.1em
+  font-weight: 400
+  mat-icon
+    color: $primary-color
+
+.input-row
+  display: flex
+  align-items: center
+  column-gap: $margin-4
+  mat-form-field
+    flex-grow: 1
+  button
+    min-width: 90px
+
+.lists
+  display: flex
+  flex-direction: column
+  row-gap: $margin-3
+
+.list-row
+  display: flex
+  align-items: center
+  column-gap: $margin-3
+  .list-item
+    flex: 1 1 auto
+    min-width: 0
+
+.list-item
+  display: flex
+  align-items: center
+  column-gap: $margin-5
+  padding: $margin-4 $margin-5
+  border-radius: 12px
+  text-decoration: none
+  color: $white
+  background-color: rgba(255, 255, 255, .04)
+  border: 1px solid transparent
+  transition: background-color .15s, border-color .15s
+  &:hover
+    background-color: rgba($primary-color, .12)
+    border-color: rgba($primary-color, .4)
+    .chevron
+      transform: translateX(3px)
+  .list-icon
+    display: flex
+    align-items: center
+    justify-content: center
+    width: 40px
+    height: 40px
+    flex: 0 0 auto
+    border-radius: 12px
+    background-color: rgba($primary-color, .18)
+    mat-icon
+      color: $primary-color
+  .list-text
+    display: flex
+    flex-direction: column
+    flex: 1 1 auto
+    min-width: 0
+  .list-name
+    font-weight: 400
+    overflow: hidden
+    text-overflow: ellipsis
+    white-space: nowrap
+  .list-meta
+    font-size: .8em
+    opacity: .65
+  .chevron
+    opacity: .6
+    transition: transform .15s
+
+.tools
+  display: flex
+  flex-wrap: wrap
+  gap: $margin-4
+  button
+    flex: 1 1 220px
+    min-width: 0
+    max-width: 100%
+    height: auto
+    min-height: 36px
+    padding-top: $margin-3
+    padding-bottom: $margin-3
+    white-space: normal
+    line-height: 1.25
+    mat-icon
+      margin-right: $margin-3
+
+.owed
+  color: $positive-color
+.owes
+  color: $negative-color
+
+.create-btn
+  width: 100%

@@ -1,0 +1,86 @@
+<div class="page">
+  <header class="hero">
+    <img src="logo.png" alt="Splitato logo" class="hero-logo"/>
+    <h1 class="mat-headline-medium">Welcome to Splitato</h1>
+    <p class="tagline">
+      Split expenses with friends. Nothing else.
+    </p>
+    <div class="badges">
+      <span class="badge"><mat-icon>lock</mat-icon>E2E encrypted</span>
+      <span class="badge"><mat-icon>cloud_off</mat-icon>Works offline</span>
+      <span class="badge"><mat-icon>person_off</mat-icon>No accounts</span>
+    </div>
+    <p class="about">
+      Splitato is fully open source. Read more about the app and how it works on the
+      <a href="https://github.com/UliPlabst/splitato">GitHub page</a>.
+    </p>
+  </header>
+
+  @if(rows && rows.length > 0) {
+    <section class="card">
+      <h2 class="card-title"><mat-icon>groups</mat-icon>Your groups</h2>
+      <div class="lists">
+        @for(row of rows; track row.group.key) {
+          <div class="list-row">
+            <a class="list-item" [routerLink]="row | pureCall: getLink">
+              <span class="list-icon"><mat-icon>receipt_long</mat-icon></span>
+              <span class="list-text">
+                <span class="list-name">{{row.group.name}}</span>
+                <span class="list-meta">
+                  {{row.members}} {{row.members == 1 ? 'person' : 'people'}}
+                  @if(row.balance != null) {
+                    ·
+                    <span [class.owed]="row.balance > 0" [class.owes]="row.balance < 0">{{row | pureCall: balanceText}}</span>
+                  }
+                </span>
+              </span>
+              <mat-icon class="chevron">chevron_right</mat-icon>
+            </a>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  <section class="card">
+    <button mat-flat-button class="create-btn" (click)="createGroup()">
+      <mat-icon>add_circle</mat-icon>Create a new group
+    </button>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title"><mat-icon>login</mat-icon>Join a group</h2>
+    <div class="input-row">
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>Link or ID</mat-label>
+        <input matInput [formControl]="goToCtrl" placeholder="Paste an invite link or a group ID" (keydown.enter)="goToGroup()"/>
+        @if(goToCtrl.errors?.invalid) {
+          <mat-error>
+            This ID is not valid
+          </mat-error>
+        }
+      </mat-form-field>
+      <button mat-flat-button (click)="goToGroup()">
+        Go
+      </button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title"><mat-icon>build</mat-icon>Tools</h2>
+    <div class="tools">
+      <button mat-button (click)="exportGroups()">
+        <mat-icon>download</mat-icon>
+        Export all groups (JSON, unencrypted)
+      </button>
+      <button mat-button (click)="exportMasterKeys()">
+        <mat-icon>key</mat-icon>
+        Export all master keys
+      </button>
+      <button mat-button fileInput (fileInputChanged)="importMasterKeys($event)" [fileInputAccept]="'.json,application/json'" >
+        <mat-icon>upload</mat-icon>
+        Import master keyfile
+      </button>
+    </div>
+  </section>
+</div>

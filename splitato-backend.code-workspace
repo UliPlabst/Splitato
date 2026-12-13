@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "splitato-backend"
+		},
+		{
+			"path": "splitato-frontend"
+		},
+		{
+			"path": "resources"
+		}
+	],
+  "settings": {}
+}

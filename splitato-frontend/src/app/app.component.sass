@@ -1,0 +1,73 @@
+@use "src/styles/variables" as *
+
+:host
+  display: flex
+  width: 100vw
+  height: 100%
+  flex-direction: column
+  overflow: hidden
+  
+nav
+  display: flex
+  padding: $margin-4 $margin-2
+  justify-content: space-between
+  align-items: center
+  height: $navbar-height
+  border-bottom: 1px solid $bg-color
+  flex: 0 0 auto
+  box-sizing: border-box
+  width: 100vw
+  border-bottom: 1px solid $border-color
+  color: $primary-color
+  mat-icon
+    color: $primary-color
+  >.left
+    display: flex
+    align-items: center
+    font-size: 1.3em
+    img
+      width: 1.5em
+      margin-right: $margin-4
+  .buttons
+    display: flex
+    align-items: center
+    column-gap: $margin-2
+    
+hr
+  border: none
+  border-top: 1px solid $primary-color
+  margin: 0
+  
+.menu-item
+  padding: $margin-4
+  display: flex
+  align-items: center
+  justify-content: space-between
+  &:hover
+    background-color: $hover-color
+  
+.menu-text
+  white-space: normal
+  padding-right: $margin-4
+.menu-hint
+  font-size: .75em
+  opacity: .65
+
+.body
+  flex: 1 1 auto
+  overflow-y: auto
+  overflow-x: hidden
+  // padding: $margin-4
+  box-sizing: border-box
+  width: 100vw
+  
+footer
+  background-color: lighten($bg-color, 10)
+  padding: $margin-4
+  display: grid
+  grid-template-columns: 1fr 1fr 1fr
+  gap: $margin-4
+  justify-items: center
+  a
+    mat-icon
+      vertical-align: baseline

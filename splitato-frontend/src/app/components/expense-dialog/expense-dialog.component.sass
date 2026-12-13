@@ -1,0 +1,100 @@
+@use "src/styles/variables" as *
+
+.expense-form
+  display: flex
+  flex-direction: column
+  padding-top: $margin-4
+  min-width: min(420px, 78vw)
+
+.two-cols
+  display: grid
+  grid-template-columns: 1fr 1fr
+  column-gap: $margin-4
+
+mat-form-field
+  margin-bottom: $margin-2
+
+.split-header
+  display: flex
+  align-items: center
+  justify-content: space-between
+  margin-top: $margin-2
+  button
+    min-width: 0
+
+.segments
+  display: grid
+  grid-template-columns: repeat(4, 1fr)
+  border: 1px solid $divider-color
+  border-radius: $border-radius
+  overflow: hidden
+  .segment
+    background: transparent
+    border: none
+    color: $white
+    font: inherit
+    padding: $margin-3 $margin-2
+    cursor: pointer
+    &.active
+      background-color: $primary-color-60
+      color: $white
+    &:not(.active):hover
+      background-color: $hover-color
+
+.split-hint
+  font-size: .75em
+  opacity: .65
+  margin: $margin-2 0 $margin-3
+
+.split-rows
+  display: flex
+  flex-direction: column
+
+.split-row
+  display: flex
+  align-items: center
+  column-gap: $margin-3
+  padding: 2px 0
+  &.excluded .split-name
+    opacity: .5
+
+.split-name
+  flex: 1 1 auto
+  min-width: 0
+  overflow: hidden
+  text-overflow: ellipsis
+  white-space: nowrap
+
+.split-input
+  width: 70px
+  text-align: right
+  background-color: rgba(255, 255, 255, .06)
+  border: 1px solid $divider-color
+  border-radius: $border-radius
+  color: $white
+  font: inherit
+  padding: $margin-2
+  &:focus
+    outline: none
+    border-color: $primary-color
+
+.split-unit
+  width: 28px
+  font-size: .8em
+  opacity: .7
+
+.split-owed
+  min-width: 70px
+  text-align: right
+  font-size: .85em
+  opacity: .75
+
+.form-error
+  color: $negative-color
+  font-size: .85em
+  margin-top: $margin-3
+
+.delete-action
+  margin-right: auto
+  --mdc-filled-button-container-color: #{$negative-color}
+  --mdc-filled-button-label-text-color: #{$black}

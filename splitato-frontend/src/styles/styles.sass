@@ -1,0 +1,58 @@
+@use "src/styles/variables" as *
+@use "src/styles/font-defs" as *
+body
+  margin: 0
+  padding: 0
+  font-family: Roboto
+  background-color: $bg-color
+  color: $white
+  font-weight: 300
+  
+html, body 
+  overscroll-behavior-y: contain
+  max-width: 100%
+  overflow-x: hidden
+  
+.no-display
+  display: none !important
+a
+  color: $primary-color
+  
+h1
+  margin-top: $margin-1
+  margin-bottom: $margin-2
+  font-weight: 400
+h2
+  font-weight: 400
+h3
+  font-weight: 400
+  
+b, strong
+  font-weight: 400
+  
+p
+  margin-top: 0
+  text-align: justify
+  line-height: 1.3em
+  
+button.mat-mdc-button-base
+  &:not(.mat-mdc-icon-button)
+    border-radius: $border-radius !important
+    mat-icon.mat-icon
+      color: $white
+  &.mat-mdc-unelevated-button
+    mat-icon.mat-icon
+      color: $black
+  &.mat-mdc-button:not(.mat-mdc-icon-button)
+    border: 1px solid $border-color
+  &.size-s
+    width: 24px
+    height: 24px
+    line-height: 24px
+    &.mat-icon-button
+      mat-icon
+        width: 15px
+        height: 15px
+        line-height: 15px
+        font-size: 15px
+        

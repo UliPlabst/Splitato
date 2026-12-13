@@ -1,0 +1,61 @@
+@use "src/styles/variables" as *
+// $boxShadow: 0px 2px 2px $shadowCol
+
+:host
+  // Clip the closed (translated) panel so it can never widen the page
+  position: absolute
+  top: 0
+  left: 0
+  width: 100%
+  height: 100%
+  overflow: hidden
+  pointer-events: none
+  z-index: 499
+  &.toggled
+    .overlay
+      background-color: rgba(0,0,0,.5)
+      pointer-events: all
+      display: block
+    .content
+      transform: translateX(0)
+      visibility: visible
+      transition: transform .18s ease-in-out, visibility 0s
+
+.overlay
+  position: absolute
+  top: $navbar-height
+  left: 0
+  z-index: 499
+  width: 100%
+  height: calc(100% - $navbar-height)
+  background-color: $transparent
+  transition: background-color .5s
+  pointer-events: none
+
+.content
+  pointer-events: auto
+  position: absolute
+  width: 85%
+  height: calc(100% - $navbar-height)
+  top: $navbar-height
+  overflow-x: hidden
+  overflow-y: auto
+  white-space: nowrap
+  // Animate the transform (GPU accelerated, no relayout) instead of the width.
+  // visibility is switched after the slide-out so the closed menu is not focusable.
+  visibility: hidden
+  transition: transform .18s ease-in-out, visibility 0s linear .18s
+  will-change: transform
+  z-index: 500
+  background: $bg-color
+  box-shadow: $box-shadow
+  &.left
+    left: 0
+    transform: translateX(-100%)
+  &.right
+    right: 0
+    transform: translateX(100%)
+
+@include desktop()
+  .content
+    max-width: 600px

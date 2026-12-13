@@ -1,0 +1,65 @@
+<nav>
+  <div class="left">
+    <a routerLink="/">
+      <img src="logo.png" alt="Logo" class="logo" />
+    </a>
+    {{util.layout.title$ | async}}
+  </div>
+  <div class="buttons">
+    @for(button of util.layout.buttons$ | async; track button) {
+      <button mat-icon-button (click)="button.invoke($event)">
+        <mat-icon>{{button.icon}}</mat-icon>
+      </button>
+    }
+    <button mat-icon-button (click)="menu.toggle()">
+      <mat-icon>menu</mat-icon>
+    </button>
+  </div>
+</nav>
+<app-info-toast-container></app-info-toast-container>
+<div class="body">
+  <app-slide-bar #menu [toggled]="menuExpanded" alignment="right">
+    <div class="menu-item">
+      @let pushState = util.push.state$ | async;
+      <div class="menu-text">
+        <div>Notifications</div>
+        <div class="menu-hint">{{ pushHint(pushState) }}</div>
+      </div>
+      <mat-slide-toggle
+        [checked]="pushState == 'on'"
+        [disabled]="pushState == 'unsupported' || pushState == 'denied'"
+        (change)="togglePush($event.checked)"
+      ></mat-slide-toggle>
+    </div>
+    <hr/>
+    <ng-container *ngTemplateOutlet="util.layout.sidebarTemplate$ | async"></ng-container>
+    <!-- <div class="menu-item">
+      <div>
+        Auto sync
+      </div>
+      <mat-slide-toggle [formControl]="autoSaveCtrl"></mat-slide-toggle>
+    </div> -->
+  </app-slide-bar>
+  <router-outlet>
+    
+  </router-outlet>
+</div>
+@if(util.layout.config.showFooter) {
+  <footer class="footer">
+    <a [routerLink]="'/privacy'">
+      Privacy Policy
+    </a>
+    <a [routerLink]="'/imprint'">
+      Imprint
+    </a>
+    <a href="https://github.com/UliPlabst/splitato">
+      Github
+    </a>
+    <a [routerLink]="'/about'">
+      About
+    </a>
+    <a [routerLink]="'/third-party'">
+      Third-Party
+    </a>
+  </footer>
+}

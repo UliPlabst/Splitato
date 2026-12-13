@@ -1,0 +1,99 @@
+<h2 mat-dialog-title>
+  @if(isPayment) { {{ isEdit ? 'Edit payment' : 'Record a payment' }} }
+  @else { {{ isEdit ? 'Edit expense' : 'Add an expense' }} }
+</h2>
+<mat-dialog-content class="mat-typography">
+  <div class="expense-form">
+    @if(!isPayment) {
+      <mat-form-field>
+        <mat-label>Description</mat-label>
+        <input matInput [formControl]="description" placeholder="Dinner, taxi, groceries ..." />
+      </mat-form-field>
+    }
+    <div class="two-cols">
+      <mat-form-field>
+        <mat-label>Amount ({{data.currency}})</mat-label>
+        <input matInput inputmode="decimal" [formControl]="amount" placeholder="0.00" />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Date</mat-label>
+        <input matInput type="date" [formControl]="date" />
+      </mat-form-field>
+    </div>
+    
+    @if(isPayment) {
+      <div class="two-cols">
+        <mat-form-field>
+          <mat-label>From</mat-label>
+          <select matNativeControl [formControl]="paidBy">
+            @for(m of data.members; track m.key) {
+              <option [value]="m.key">{{m.name}}</option>
+            }
+          </select>
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>To</mat-label>
+          <select matNativeControl [formControl]="paidTo">
+            @for(m of data.members; track m.key) {
+              <option [value]="m.key">{{m.name}}</option>
+            }
+          </select>
+        </mat-form-field>
+      </div>
+    }
+    @else {
+      <mat-form-field>
+        <mat-label>Paid by</mat-label>
+        <select matNativeControl [formControl]="paidBy">
+          @for(m of data.members; track m.key) {
+            <option [value]="m.key">{{m.name}}</option>
+          }
+        </select>
+      </mat-form-field>
+      
+      <div class="split-header">
+        <span>Split</span>
+        <button mat-button type="button" class="size-s-text" (click)="toggleAll()">Toggle all</button>
+      </div>
+      <div class="segments">
+        @for(t of splitTypes; track t.type) {
+          <button type="button" class="segment" [class.active]="splitType == t.type" (click)="setSplitType(t.type)">
+            {{t.label}}
+          </button>
+        }
+      </div>
+      <div class="split-hint">{{hint}}</div>
+      
+      <div class="split-rows">
+        @for(row of rows; track row.key) {
+          <div class="split-row" [class.excluded]="!row.include.value">
+            <mat-checkbox [formControl]="row.include"></mat-checkbox>
+            <span class="split-name">{{row.name}}</span>
+            @if(row.include.value && splitType != 'equal') {
+              <input class="split-input" inputmode="decimal" [formControl]="row.value" />
+              <span class="split-unit">
+                @switch(splitType) {
+                  @case('percent') { % }
+                  @case('shares') { x }
+                  @case('exact') { {{data.currency}} }
+                }
+              </span>
+            }
+            <span class="split-owed">{{ row.include.value && owed[row.key] != null ? fmt(owed[row.key]) : '' }}</span>
+          </div>
+        }
+      </div>
+    }
+    
+    @if(error) {
+      <div class="form-error">{{error}}</div>
+    }
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  @if(isEdit) {
+    <button mat-flat-button class="delete-action" (click)="delete()">Delete</button>
+  }
+  <button mat-flat-button [mat-dialog-close]="null">Cancel</button>
+  <button mat-flat-button color="primary" [disabled]="error != null" (click)="save()">Save</button>
+</mat-dialog-actions>

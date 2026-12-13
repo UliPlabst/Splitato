@@ -1,0 +1,24 @@
+[Unit]
+Description=splitato Asp.Net backend
+After=network.target
+
+[Service]
+# Adjust the user and group under which the app should run
+User=www-data
+Group=www-data
+
+# Path to your app’s DLL
+WorkingDirectory=/home/root/splitato/resources
+ExecStart=/home/root/splitato/publish/Splitato
+
+# Restart settings
+Restart=always
+RestartSec=10
+
+# Logging
+SyslogIdentifier=splitato
+Environment=ASPNETCORE_ENVIRONMENT=Production
+Environment=DOTNET_PRINT_TELEMETRY_MESSAGE=false
+
+[Install]
+WantedBy=multi-user.target

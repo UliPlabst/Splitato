@@ -1,0 +1,31 @@
+<h2 mat-dialog-title>Create a new group</h2>
+<mat-dialog-content class="mat-typography">
+  <div class="rows">
+    <mat-form-field>
+      <mat-label>Group name</mat-label>
+      <input matInput [formControl]="form.controls.name" placeholder="Trip to Lisbon, Flat, ..." />
+      @if(form.controls.name.errors?.required) {
+        <mat-error>You must enter a value</mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Your name in this group</mat-label>
+      <input matInput [formControl]="form.controls.userName" />
+      @if(form.controls.userName.errors?.required) {
+        <mat-error>You must enter a value</mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Currency</mat-label>
+      <mat-select [formControl]="form.controls.currency">
+        @for(c of currencies; track c.symbol) {
+          <mat-option [value]="c.symbol">{{c.symbol}} – {{c.name}}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-flat-button [mat-dialog-close]="null">Cancel</button>
+  <button mat-flat-button color="primary" [disabled]="form.invalid" [mat-dialog-close]="form.value">Create</button>
+</mat-dialog-actions>

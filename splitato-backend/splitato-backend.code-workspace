@@ -1,0 +1,17 @@
+{
+	"folders": [
+    {
+      "path": "."
+    },
+    {
+      "path": "../splitato-frontend"
+    },
+    {
+      "path": "../resources"
+    }
+  ],
+  "settings": {
+    "dotnet.server.useOmnisharp": true,
+    "js/ts.tsdk.path": "splitato-frontend/node_modules/typescript/lib"
+  }
+}

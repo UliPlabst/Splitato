@@ -1,0 +1,29 @@
+<h2 mat-dialog-title>Who are you?</h2>
+<mat-dialog-content class="mat-typography">
+  <p>
+    Pick the person in this group that you are, or join as a new person.
+    This is only stored on this device.
+  </p>
+  <div class="choices">
+    @for(m of data.members; track m.key) {
+      <label class="choice">
+        <input type="radio" name="member" [value]="m.key" [formControl]="choice" />
+        <span>{{m.name}}</span>
+      </label>
+    }
+    <label class="choice">
+      <input type="radio" name="member" value="new" [formControl]="choice" />
+      <span>Join as new person</span>
+    </label>
+    @if(choice.value == "new") {
+      <mat-form-field>
+        <mat-label>Your name in this group</mat-label>
+        <input matInput [formControl]="newName" />
+      </mat-form-field>
+    }
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-flat-button [mat-dialog-close]="null">Not now</button>
+  <button mat-flat-button color="primary" [disabled]="!valid" [mat-dialog-close]="result">Ok</button>
+</mat-dialog-actions>

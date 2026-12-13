@@ -1,0 +1,12 @@
+<div class="header">
+  <mat-icon>{{icon}}</mat-icon>
+  <span class="title">{{message.message}}</span>
+</div>
+<div class="content">{{message.details}}</div>
+<div class="buttons">
+  <button mat-flat-button
+    (click)="onClose()"
+    >
+    Close
+  </button>
+</div>

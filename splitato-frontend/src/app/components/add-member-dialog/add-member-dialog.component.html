@@ -1,0 +1,13 @@
+<h2 mat-dialog-title>Add a person</h2>
+<mat-dialog-content class="mat-typography">
+  <p>Add everybody who shares expenses, also people that do not use the app.</p>
+  <mat-form-field>
+    <mat-label>Name</mat-label>
+    <input matInput [formControl]="name" cdkFocusInitial
+      (keydown.enter)="result && dialogRef.close(result)" />
+  </mat-form-field>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-flat-button [mat-dialog-close]="null">Cancel</button>
+  <button mat-flat-button color="primary" [disabled]="!result" [mat-dialog-close]="result">Add</button>
+</mat-dialog-actions>

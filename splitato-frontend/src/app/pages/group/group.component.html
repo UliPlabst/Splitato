@@ -1,0 +1,207 @@
+<ng-template #groupDataTpl>
+  @if(group) {
+    <div class="group-data">
+      <div class="you-header">
+        <div class="you-text">You: <b>{{meName || "nobody"}}</b></div>
+        <button mat-button (click)="pickMe()">Switch</button>
+      </div>
+      
+      <div class="group-data-title">People</div>
+      <div class="group-data-meta">Add everybody who shares expenses, also people that do not use the app.</div>
+      <mat-chip-set class="people" aria-label="People">
+        @for(m of members; track m.key) {
+          <mat-chip [class.me]="m.key == me" [removable]="!isReferenced(m)" (removed)="removeMember(m)">
+            {{m.name}}
+            @if(!isReferenced(m)) {
+              <button matChipRemove title="Remove {{m.name}}">
+                <mat-icon>cancel</mat-icon>
+              </button>
+            }
+          </mat-chip>
+        }
+      </mat-chip-set>
+      <button mat-button class="add-person-btn" (click)="openAddMember()">
+        <mat-icon>person_add</mat-icon>
+        Add person
+      </button>
+      
+      <div class="group-data-title">Group</div>
+      <div class="group-data-meta">Last sync: {{oldState?.lastModified | date: 'short' | ifNull: 'never'}}</div>
+      <div class="group-form">
+        <mat-form-field>
+          <mat-label>Name</mat-label>
+          <input matInput [formControl]="form.controls.name" />
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>Currency</mat-label>
+          <mat-select [formControl]="form.controls.currency">
+            @for(c of currencyList; track c) {
+              <mat-option [value]="c">{{c}}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      
+      <div class="group-notify">
+        <div class="menu-text">
+          <div>Notifications</div>
+          <div class="group-data-meta">Notify me when this group changes.</div>
+        </div>
+        <mat-slide-toggle
+          [checked]="notify"
+          [disabled]="(util.push.state$ | async) != 'on'"
+          (change)="setNotify($event.checked)"
+        ></mat-slide-toggle>
+      </div>
+      <div class="group-data-buttons">
+        <button mat-button (click)="syncBtn.invoke(save)"
+          [disabled]="(syncBtn.busy$ | async) == 'busy'"
+        >
+          <app-button-progress-wrapper #syncBtn color="black">
+            Sync
+          </app-button-progress-wrapper>
+        </button>
+        <button mat-button (click)="deleteGroup()">
+          Delete Group
+        </button>
+        <button mat-button (click)="openRenameMember()" class="col-span-2">
+          Rename member
+        </button>
+        <button mat-button (click)="removeFromMyGroups()" class="col-span-2">
+          Remove from my groups
+        </button>
+        <button mat-button (click)="exportMasterKey()" class="col-span-2">
+          Export master key
+        </button>
+      </div>
+    </div>
+  }
+</ng-template>
+@if(group) {
+  <div class="scroll-container">
+      <div class="actions">
+        <button mat-flat-button (click)="openExpense()">
+          <mat-icon>add</mat-icon>
+          Add expense
+        </button>
+        <button mat-button (click)="openExpense(null, 'payment')">
+          <mat-icon>payments</mat-icon>
+          Record payment
+        </button>
+      </div>
+      
+      @if(expenses.length == 0) {
+        <div class="empty">
+          <mat-icon>receipt_long</mat-icon>
+          <div>No expenses yet.</div>
+          <div class="hint">Add an expense and decide who shares it.</div>
+        </div>
+      }
+      <div class="rows">
+        @for(row of expenses; track row.expense.key) {
+          @let share = myShare(row);
+          <div class="row" [class.payment]="row.data?.kind == 'payment'" (click)="openExpense(row)" matRipple>
+            <div class="row-icon">
+              <mat-icon>{{row.data?.kind == 'payment' ? 'payments' : 'receipt'}}</mat-icon>
+            </div>
+            <div class="row-text">
+              <div class="row-title">{{rowTitle(row)}}</div>
+              <div class="row-sub">{{rowSubtitle(row)}}</div>
+            </div>
+            <div class="row-amount">
+              @if(share) {
+                <div class="share-text">{{share.text}}</div>
+                @if(share.cents > 0) {
+                  <div [class.owed]="share.positive === true" [class.owes]="share.positive === false">{{money(share.cents)}}</div>
+                }
+              }
+              @else if(row.data?.kind == 'payment') {
+                <div>{{money(row.data.amount)}}</div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+      
+      @if(deletedExpenses.length > 0) {
+        <details class="deleted">
+          <summary>Deleted expenses ({{deletedExpenses.length}})</summary>
+          <div class="rows">
+            @for(row of deletedExpenses; track row.expense.key) {
+              <div class="row deleted-row">
+                <div class="row-text">
+                  <div class="row-title">{{rowTitle(row)}}</div>
+                  <div class="row-sub">{{money(row.data?.amount ?? 0)}} · {{rowSubtitle(row)}}</div>
+                </div>
+                <button mat-icon-button (click)="restoreExpense(row)" title="Restore">
+                  <mat-icon>restore</mat-icon>
+                </button>
+              </div>
+            }
+          </div>
+        </details>
+      }
+  </div>
+  
+  <div class="balances-panel" [class.open]="balancesOpen">
+    <button class="panel-header" (click)="balancesOpen = !balancesOpen" [attr.aria-expanded]="balancesOpen">
+      <span class="summary-text">
+        @if(myBalance == null) {
+          Balances · open the menu to tell us who you are
+        }
+        @else if(myBalance == 0) {
+          You are all settled up.
+        }
+        @else if(myBalance > 0) {
+          You are owed <b class="owed">{{money(myBalance)}}</b> in total.
+        }
+        @else {
+          You owe <b class="owes">{{money(-myBalance)}}</b> in total.
+        }
+      </span>
+      @if(transfers.length > 0) { <span class="count">{{transfers.length}}</span> }
+      <mat-icon class="chevron">{{balancesOpen ? 'expand_more' : 'expand_less'}}</mat-icon>
+    </button>
+    @if(balancesOpen) {
+      <div class="panel-body">
+      <h3 class="section-title">Balances</h3>
+      <div class="rows">
+        @for(m of members; track m.key) {
+          @let bal = balances[m.key] ?? 0;
+          <div class="row static">
+            <div class="row-icon avatar">{{m.name.substring(0, 1).toUpperCase()}}</div>
+            <div class="row-text">
+              <div class="row-title">{{name(m.key)}}</div>
+            </div>
+            <div class="row-amount" [class.owed]="bal > 0" [class.owes]="bal < 0">
+              {{balanceText(bal)}}
+            </div>
+          </div>
+        }
+      </div>
+      
+      <h3 class="section-title">Settle up</h3>
+      @if(transfers.length == 0) {
+        <div class="empty">
+          <mat-icon>check_circle</mat-icon>
+          <div>Everybody is settled up.</div>
+        </div>
+      }
+      <div class="rows">
+        @for(t of transfers; track t.from + t.to) {
+          <div class="row static transfer">
+            <div class="row-text">
+              <div class="row-title">{{name(t.from)}} <mat-icon class="arrow">arrow_forward</mat-icon> {{name(t.to)}}</div>
+              <div class="row-sub">{{money(t.amount)}}</div>
+            </div>
+            <button mat-button (click)="recordPayment(t)">Record payment</button>
+          </div>
+        }
+      </div>
+      @if(transfers.length > 0) {
+        <p class="hint footnote">These payments settle all balances with as few transfers as possible.</p>
+      }
+      </div>
+    }
+  </div>
+}

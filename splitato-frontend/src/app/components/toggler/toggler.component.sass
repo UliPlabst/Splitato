@@ -1,0 +1,19 @@
+@use "src/styles/variables" as *
+
+:host
+  display: block
+  
+.header
+  color: $primary-color
+  display: flex
+  align-items: center
+  justify-content: space-between
+  font-size: .8em
+  cursor: pointer
+  padding: $margin-4 $margin-2
+  >.left, >.right
+    display: flex
+    align-items: center
+  
+.body
+  padding: 0 $margin-5 $margin-4
