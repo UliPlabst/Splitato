@@ -10941,7 +10941,7 @@
       "format": "esm"
     },
     "src/app/pages/group/group.component.ts": {
-      "bytes": 57101,
+      "bytes": 57342,
       "imports": [
         {
           "path": "node_modules/.pnpm/@angular+common@19.2.25_@angular+core@19.2.25_rxjs@7.8.2_zone.js@0.15.1__rxjs@7.8.2/node_modules/@angular/common/fesm2022/common.mjs",
@@ -11875,8 +11875,28 @@
       ],
       "format": "esm"
     },
+    "src/app/components/create-group-dialog/create-group-dialog.component.sass": {
+      "bytes": 89,
+      "imports": []
+    },
     "src/app/components/pick-member-dialog/pick-member-dialog.component.sass": {
       "bytes": 337,
+      "imports": []
+    },
+    "src/app/pages/home/home.component.sass": {
+      "bytes": 3159,
+      "imports": []
+    },
+    "src/app/components/rename-member-dialog/rename-member-dialog.component.sass": {
+      "bytes": 107,
+      "imports": []
+    },
+    "src/app/pages/group/group.component.sass": {
+      "bytes": 4648,
+      "imports": []
+    },
+    "src/app/components/button-progress-wrapper/button-progress-wrapper.component.sass": {
+      "bytes": 779,
       "imports": []
     },
     "src/app/components/expense-dialog/expense-dialog.component.sass": {
@@ -11891,19 +11911,7 @@
       "bytes": 44,
       "imports": []
     },
-    "src/app/pages/home/home.component.sass": {
-      "bytes": 3159,
-      "imports": []
-    },
-    "src/app/components/create-group-dialog/create-group-dialog.component.sass": {
-      "bytes": 89,
-      "imports": []
-    },
-    "src/app/components/rename-member-dialog/rename-member-dialog.component.sass": {
-      "bytes": 107,
-      "imports": []
-    },
-    "src/app/pages/imprint/imprint.component.sass": {
+    "src/app/pages/about/about.component.sass": {
       "bytes": 44,
       "imports": []
     },
@@ -11911,36 +11919,28 @@
       "bytes": 33,
       "imports": []
     },
-    "src/app/pages/group/group.component.sass": {
-      "bytes": 4648,
-      "imports": []
-    },
-    "src/app/components/button-progress-wrapper/button-progress-wrapper.component.sass": {
-      "bytes": 779,
-      "imports": []
-    },
-    "src/app/pages/third-party/third-party.component.sass": {
-      "bytes": 84,
-      "imports": []
-    },
-    "src/app/components/input-master-key-dialog/input-master-key-dialog.component.sass": {
-      "bytes": 33,
-      "imports": []
-    },
     "src/app/app.component.sass": {
       "bytes": 1415,
-      "imports": []
-    },
-    "src/app/pages/about/about.component.sass": {
-      "bytes": 44,
       "imports": []
     },
     "src/app/components/slidebar/slide-bar.component.sass": {
       "bytes": 1184,
       "imports": []
     },
+    "src/app/components/input-master-key-dialog/input-master-key-dialog.component.sass": {
+      "bytes": 33,
+      "imports": []
+    },
+    "src/app/pages/imprint/imprint.component.sass": {
+      "bytes": 44,
+      "imports": []
+    },
     "src/app/components/qrcode-dialog/qrcode-dialog.component.sass": {
       "bytes": 150,
+      "imports": []
+    },
+    "src/app/pages/third-party/third-party.component.sass": {
+      "bytes": 84,
       "imports": []
     },
     "src/app/components/toasts/info-toast/info-toast.component.sass": {
@@ -12330,7 +12330,7 @@
       },
       "bytes": 1484
     },
-    "main-K3RUUKSR.js": {
+    "main-J24ICS4A.js": {
       "imports": [
         {
           "path": "chunk-EQDQRRRY.js",
@@ -13083,7 +13083,7 @@
           "bytesInOutput": 143
         },
         "src/app/pages/group/group.component.ts": {
-          "bytesInOutput": 26250
+          "bytesInOutput": 26332
         },
         "src/app/pages/privacy/privacy.component.ts": {
           "bytesInOutput": 7457
@@ -13149,7 +13149,7 @@
           "bytesInOutput": 112
         }
       },
-      "bytes": 967822
+      "bytes": 967904
     },
     "chunk-UM6MSVIX.js": {
       "imports": [
@@ -13290,6 +13290,16 @@
       "inputs": {},
       "bytes": 1279
     },
+    "create-group-dialog.component-7TTRCQII.css": {
+      "imports": [],
+      "inputs": {
+        "src/app/components/create-group-dialog/create-group-dialog.component.sass": {
+          "bytesInOutput": 70
+        }
+      },
+      "bytes": 71,
+      "ng-component": true
+    },
     "pick-member-dialog.component-FCAWXPQO.css": {
       "imports": [],
       "inputs": {
@@ -13298,6 +13308,46 @@
         }
       },
       "bytes": 237,
+      "ng-component": true
+    },
+    "home.component-GZMBOOMH.css": {
+      "imports": [],
+      "inputs": {
+        "src/app/pages/home/home.component.sass": {
+          "bytesInOutput": 2462
+        }
+      },
+      "bytes": 2463,
+      "ng-component": true
+    },
+    "rename-member-dialog.component-DHYB6GAB.css": {
+      "imports": [],
+      "inputs": {
+        "src/app/components/rename-member-dialog/rename-member-dialog.component.sass": {
+          "bytesInOutput": 83
+        }
+      },
+      "bytes": 84,
+      "ng-component": true
+    },
+    "group.component-7WMMJDYC.css": {
+      "imports": [],
+      "inputs": {
+        "src/app/pages/group/group.component.sass": {
+          "bytesInOutput": 3666
+        }
+      },
+      "bytes": 3667,
+      "ng-component": true
+    },
+    "button-progress-wrapper.component-725K5UWR.css": {
+      "imports": [],
+      "inputs": {
+        "src/app/components/button-progress-wrapper/button-progress-wrapper.component.sass": {
+          "bytesInOutput": 657
+        }
+      },
+      "bytes": 658,
       "ng-component": true
     },
     "expense-dialog.component-MYLQE7YU.css": {
@@ -13330,40 +13380,10 @@
       "bytes": 34,
       "ng-component": true
     },
-    "home.component-GZMBOOMH.css": {
+    "about.component-575PEGCA.css": {
       "imports": [],
       "inputs": {
-        "src/app/pages/home/home.component.sass": {
-          "bytesInOutput": 2462
-        }
-      },
-      "bytes": 2463,
-      "ng-component": true
-    },
-    "create-group-dialog.component-7TTRCQII.css": {
-      "imports": [],
-      "inputs": {
-        "src/app/components/create-group-dialog/create-group-dialog.component.sass": {
-          "bytesInOutput": 70
-        }
-      },
-      "bytes": 71,
-      "ng-component": true
-    },
-    "rename-member-dialog.component-DHYB6GAB.css": {
-      "imports": [],
-      "inputs": {
-        "src/app/components/rename-member-dialog/rename-member-dialog.component.sass": {
-          "bytesInOutput": 83
-        }
-      },
-      "bytes": 84,
-      "ng-component": true
-    },
-    "imprint.component-7XOM6YJD.css": {
-      "imports": [],
-      "inputs": {
-        "src/app/pages/imprint/imprint.component.sass": {
+        "src/app/pages/about/about.component.sass": {
           "bytesInOutput": 33
         }
       },
@@ -13380,46 +13400,6 @@
       "bytes": 27,
       "ng-component": true
     },
-    "group.component-7WMMJDYC.css": {
-      "imports": [],
-      "inputs": {
-        "src/app/pages/group/group.component.sass": {
-          "bytesInOutput": 3666
-        }
-      },
-      "bytes": 3667,
-      "ng-component": true
-    },
-    "button-progress-wrapper.component-725K5UWR.css": {
-      "imports": [],
-      "inputs": {
-        "src/app/components/button-progress-wrapper/button-progress-wrapper.component.sass": {
-          "bytesInOutput": 657
-        }
-      },
-      "bytes": 658,
-      "ng-component": true
-    },
-    "third-party.component-PFMS3POE.css": {
-      "imports": [],
-      "inputs": {
-        "src/app/pages/third-party/third-party.component.sass": {
-          "bytesInOutput": 64
-        }
-      },
-      "bytes": 65,
-      "ng-component": true
-    },
-    "input-master-key-dialog.component-MP42NYJ5.css": {
-      "imports": [],
-      "inputs": {
-        "src/app/components/input-master-key-dialog/input-master-key-dialog.component.sass": {
-          "bytesInOutput": 26
-        }
-      },
-      "bytes": 27,
-      "ng-component": true
-    },
     "app.component-FSUMBCJA.css": {
       "imports": [],
       "inputs": {
@@ -13428,16 +13408,6 @@
         }
       },
       "bytes": 1070,
-      "ng-component": true
-    },
-    "about.component-575PEGCA.css": {
-      "imports": [],
-      "inputs": {
-        "src/app/pages/about/about.component.sass": {
-          "bytesInOutput": 33
-        }
-      },
-      "bytes": 34,
       "ng-component": true
     },
     "slide-bar.component-MJWCLQJC.css": {
@@ -13450,6 +13420,26 @@
       "bytes": 928,
       "ng-component": true
     },
+    "input-master-key-dialog.component-MP42NYJ5.css": {
+      "imports": [],
+      "inputs": {
+        "src/app/components/input-master-key-dialog/input-master-key-dialog.component.sass": {
+          "bytesInOutput": 26
+        }
+      },
+      "bytes": 27,
+      "ng-component": true
+    },
+    "imprint.component-7XOM6YJD.css": {
+      "imports": [],
+      "inputs": {
+        "src/app/pages/imprint/imprint.component.sass": {
+          "bytesInOutput": 33
+        }
+      },
+      "bytes": 34,
+      "ng-component": true
+    },
     "qrcode-dialog.component-PLPX7LBJ.css": {
       "imports": [],
       "inputs": {
@@ -13458,6 +13448,16 @@
         }
       },
       "bytes": 122,
+      "ng-component": true
+    },
+    "third-party.component-PFMS3POE.css": {
+      "imports": [],
+      "inputs": {
+        "src/app/pages/third-party/third-party.component.sass": {
+          "bytesInOutput": 64
+        }
+      },
+      "bytes": 65,
       "ng-component": true
     },
     "info-toast.component-HSBXEO3S.css": {
