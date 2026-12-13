@@ -59,10 +59,10 @@
               <option [value]="o.value">{{o.label}}</option>
             }
           </select>
-          @if(repeat.value) {
-            <mat-hint>New copies are added automatically when they are due, as soon as someone opens the group.</mat-hint>
-          }
         </mat-form-field>
+        @if(repeat.value) {
+          <div class="repeat-hint">New copies are added automatically when they are due, as soon as someone opens the group.</div>
+        }
       }
       
       <div class="split-header">
