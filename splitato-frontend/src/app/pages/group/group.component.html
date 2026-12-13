@@ -156,9 +156,9 @@
         }
       </span>
       @if(transfers.length > 0) { <span class="count">{{transfers.length}}</span> }
-      <mat-icon class="chevron">{{balancesOpen ? 'expand_more' : 'expand_less'}}</mat-icon>
+      <mat-icon class="chevron">expand_less</mat-icon>
     </button>
-    @if(balancesOpen) {
+    <div class="panel-collapse" [attr.inert]="balancesOpen ? null : ''">
       <div class="panel-body">
       <h3 class="section-title">Balances</h3>
       <div class="rows">
@@ -198,6 +198,6 @@
         <p class="hint footnote">These payments settle all balances with as few transfers as possible.</p>
       }
       </div>
-    }
+    </div>
   </div>
 }
