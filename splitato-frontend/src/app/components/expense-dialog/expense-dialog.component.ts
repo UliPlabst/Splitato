@@ -192,12 +192,6 @@ export class ExpenseDialogComponent implements IDialog<IExpenseDialogData, Expen
     }
   }
   
-  toggleAll()
-  {
-    const all = this.rows.every(r => r.include.value);
-    this.rows.forEach(r => r.include.setValue(!all));
-  }
-  
   private buildSplit(): Record<string, number>
   {
     return Object.fromEntries(

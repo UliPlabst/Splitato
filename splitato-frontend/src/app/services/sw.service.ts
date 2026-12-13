@@ -1,11 +1,12 @@
 import { inject, Injectable } from "@angular/core";
-import { BehaviorSubject, fromEvent, skip } from "rxjs";
+import { BehaviorSubject, fromEvent, interval, skip } from "rxjs";
 import { IServiceWorkerOptions } from "src/global/db";
 import { EventBus } from "../misc/EventBus";
 import { DecryptedExpenseGroup } from "../types";
 import { IExpenseGroup } from "../types.api";
 import { Disposable, DisposableCollection } from "../utils";
 import { decryptGroup } from "../utils/utils.group";
+import { DialogService } from "./dialog.service";
 import { InfoService } from "./info.service";
 import { StorageService } from "./storage.service";
 
@@ -33,6 +34,8 @@ export class SwService extends Disposable
   private _ready$ = new BehaviorSubject<boolean>(false);
   public ready$ = this._ready$.asObservable();
   private info = inject(InfoService);
+  private dialogs = inject(DialogService);
+  private updatePromptOpen = false;
   
   constructor(
     public storage: StorageService
@@ -54,6 +57,7 @@ export class SwService extends Disposable
       let reg = await navigator.serviceWorker.register("service-worker.js");
       this._ready$.next(true);
       console.log("Custom SW registered");
+      this.watchForUpdates(reg);
     }
     else
     {
@@ -83,6 +87,55 @@ export class SwService extends Disposable
         }
       })
       .addTo(this._disp);
+  }
+  
+  /** Offers a reload as soon as a new version of the app has been installed in the background. */
+  private watchForUpdates(reg: ServiceWorkerRegistration)
+  {
+    // Only prompt when an older version is already in control (not on the very first install)
+    reg.addEventListener("updatefound", () => {
+      const worker = reg.installing;
+      if(!worker || !navigator.serviceWorker.controller)
+        return;
+      worker.addEventListener("statechange", () => {
+        if(worker.state == "activated")
+          this.promptReload();
+      });
+    });
+    
+    // Look for a new version when the app is brought back to the foreground and periodically
+    const check = () => reg.update().catch(() => {});
+    fromEvent(document, "visibilitychange")
+      .subscribe(() => {
+        if(document.visibilityState == "visible")
+          check();
+      })
+      .addTo(this._disp);
+    interval(60 * 60 * 1000)
+      .subscribe(check)
+      .addTo(this._disp);
+  }
+  
+  private async promptReload()
+  {
+    if(this.updatePromptOpen)
+      return;
+    this.updatePromptOpen = true;
+    try
+    {
+      const reload = await this.dialogs.confirm(
+        "Update available",
+        ["A new version of Splitato is ready.", "Refresh now to use it?"],
+        "Refresh",
+        "Later"
+      );
+      if(reload)
+        location.reload();
+    }
+    finally
+    {
+      this.updatePromptOpen = false;
+    }
   }
   
   async updateOptions(options: Partial<IServiceWorkerOptions>)

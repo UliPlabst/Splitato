@@ -343,8 +343,10 @@ export class GroupComponent implements OnInit, OnDestroy, AfterViewInit
     this.expenses = rows.filter(r => r.expense.state == EntryState.Active).sort(byDate);
     this.deletedExpenses = rows.filter(r => r.expense.state == EntryState.Deleted).sort(byDate);
     
+    // Expenses dated in the future only count once their date has come
+    const today = todayStr();
     this.balances = computeBalances(
-      this.expenses.map(r => r.data),
+      this.expenses.map(r => r.data).filter(d => !d?.date || d.date <= today),
       g.members.map(m => m.key)
     );
     this.transfers = suggestTransfers(this.balances);
@@ -403,9 +405,10 @@ export class GroupComponent implements OnInit, OnDestroy, AfterViewInit
     if(!d)
       return "";
     const date = new Date(d.date + "T00:00:00").toLocaleDateString(LOCALE, { day: "numeric", month: "short", year: "numeric" });
+    const upcoming = d.date > todayStr() ? " · upcoming" : "";
     if(d.kind == "payment")
-      return date;
-    return `${this.name(d.paidBy)} paid ${this.money(d.amount)} · ${date}`;
+      return date + upcoming;
+    return `${this.name(d.paidBy)} paid ${this.money(d.amount)} · ${date}${upcoming}`;
   };
   
   balanceText = (cents: number) => cents == 0 ? "settled up" : cents > 0 ? `is owed ${this.money(cents)}` : `owes ${this.money(-cents)}`;
